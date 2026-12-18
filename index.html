@@ -243,9 +243,64 @@
     max-width:500px;margin:40px auto 0;padding-top:20px;border-top:1px solid var(--line);
     color:var(--muted-2);font-size:11.5px;line-height:1.55;text-align:center;
   }
+
+  /* ===== AVISO ANTES DA PÁGINA ===== */
+  .intro{
+    position:fixed;inset:0;z-index:9999;background:var(--bg);
+    display:flex;align-items:center;justify-content:center;
+    padding:24px max(20px,env(safe-area-inset-right)) 24px max(20px,env(safe-area-inset-left));
+  }
+  .intro.is-hidden{display:none}
+  .intro-box{
+    max-width:440px;width:100%;text-align:center;
+    background:var(--panel);border:1px solid var(--line-strong);border-radius:18px;
+    padding:30px 22px 26px;
+  }
+  .intro-ic{
+    width:54px;height:54px;margin:0 auto 16px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--cyan-dim);color:var(--cyan);border:1px solid var(--line-strong);
+  }
+  .intro-ic svg{width:26px;height:26px}
+  .intro h2{
+    font-family:var(--display);font-weight:700;font-size:27px;line-height:1.2;
+    color:var(--text);margin:0 0 14px;
+  }
+  .intro h2 span{color:var(--cyan)}
+  .intro p{color:#ddd3bf;font-size:16px;line-height:1.55;margin:0 0 12px}
+  .intro p strong{color:var(--green)}
+  .intro-btn{
+    display:block;width:100%;margin-top:20px;border:0;cursor:pointer;
+    font-family:'Poppins',var(--display);font-weight:600;font-size:18px;
+    padding:16px;border-radius:12px;color:#1a1305;
+    background:linear-gradient(180deg,#e2c370,#c9a84c);
+    box-shadow:0 6px 18px rgba(201,168,76,.28);
+  }
+  .intro-btn:active{transform:translateY(2px)}
+  body.intro-open{overflow:hidden}
 </style>
 </head>
-<body>
+<body class="intro-open">
+
+<!-- ===== AVISO ANTES DA PÁGINA ===== -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+  <div class="intro-box">
+    <div class="intro-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg></div>
+    <h2 id="intro-title">Hey, <span>improve your results.</span></h2>
+    <p>Watch this presentation now, on this page, and see how you can improve your results.</p>
+    <p>Because today <strong>the problem may be hidden where you least expect it.</strong></p>
+    <p>See below what may be causing it.</p>
+    <button type="button" class="intro-btn" id="intro-btn">See what may be causing it &darr;</button>
+  </div>
+</div>
+<script>
+  document.getElementById('intro-btn').addEventListener('click', function(){
+    document.getElementById('intro').classList.add('is-hidden');
+    document.body.classList.remove('intro-open');
+    window.scrollTo(0, 0);
+  });
+</script>
+
 <div class="alertbar" role="alert">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
   <div class="txt"><strong>Do not close this page</strong> <span>— your order is confirmed, there is one last step.</span></div>
